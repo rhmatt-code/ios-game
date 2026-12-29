@@ -1,0 +1,36 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Xcode Project (Unsigned)
+        run: |
+          xcodebuild \
+            -project jatuh bangun.xcodeproj \
+            -scheme jatuh bangun \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            build CODE_SIGNING_ALLOWED=NO
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/jatuh bangun.app Payload/
+          zip -r jatuh bangun-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jatuh bangun-unsigned-ipa
+          path: jatuh bangun-unsigned.ipa
