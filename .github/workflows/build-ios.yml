@@ -27,7 +27,8 @@ jobs:
       - name: Package Unsigned IPA
         run: |
           mkdir -p Payload
-          cp -r "build/Build/Products/Release-iphoneos/jatuh bangun.app" Payload/ zip -r jatuh-bangun-unsigned.ipa Payload
+          cp -r "build/Build/Products/Release-iphoneos/jatuh bangun.app" Payload/
+          zip -r jatuh-bangun-unsigned.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
