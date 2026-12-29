@@ -13,6 +13,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
+
       - name: Build Xcode Project (Unsigned)
         run: |
           xcodebuild \
@@ -33,5 +34,5 @@ jobs:
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jatuh bangun-unsigned-ipa
-          path: jatuh bangun-unsigned.ipa
+          name: jatuh-bangun-unsigned-ipa
+          path: jatuh-bangun-unsigned.ipa
